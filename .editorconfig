@@ -18,3 +18,4 @@ quote_type = double
 indent_style = tab
 max_line_length = off
 trim_trailing_whitespace = false
+insert_final_newline = true
