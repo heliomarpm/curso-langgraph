@@ -6,10 +6,12 @@ readme = "README.md"
 license = { text = "MIT License" }
 authors = [{ name = "Heliomar P. Marques", email = "heliomarpm@proton.me" }]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "python-dotenv",
+]
 
 [project.optional-dependencies]
-dev = ["ruff", "pyright", "black>=25.11.0", "pytest", "pytest-xdist"]
+dev = ["ruff", "pyright", "black", "pytest", "pytest-xdist"]
 
 [project.urls]
 Homepage = "https://navto.me/heliomarpm/"
@@ -52,6 +54,7 @@ line-ending = "lf"
 known-first-party = ["my_package"]
 
 [tool.ruff.lint]
+#select = ["ALL"]
 select = [
     "ASYNC",
     "A",
@@ -88,13 +91,23 @@ select = [
     "RUF",
     "N",
 ]
-ignore = ["T201", "COM812"] #, "E501"]
+ignore = [
+  "E501",   # Linhas muito longas
+  "T201",   # Instruções 'print' em código de produção.,
+  "COM812", # Ausência de virgula no final de uma linha.
+  "INP001", # Existência de um arquivo __init__.py.
+  "D",      # Documentação pydocstyle (D)
+  "ANN401", # Argumentos anotados com tipos especifico (não Any).
+  "ERA001", # Código python comentado
+  "A004",   # Uso de 'asyncio.run' em código que pode ser executado em um loop existente.
+]
+
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = ["ANN201", "S101"]
 
 [tool.pyright]
-typeCheckingMode = "strict"
+typeCheckingMode = "standard"
 # pythonVersion = "3.14"
 include = ["src", 'tests']
 exclude = [
