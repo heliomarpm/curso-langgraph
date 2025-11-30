@@ -1,0 +1,1 @@
+uv run --env-file=.env ./src/examples/ex001/app.py

@@ -7,11 +7,17 @@ license = { text = "MIT License" }
 authors = [{ name = "Heliomar P. Marques", email = "heliomarpm@proton.me" }]
 requires-python = ">=3.14"
 dependencies = [
+    "langchain>=1.1.0",
+    "langchain-google-genai>=3.2.0",
     "python-dotenv",
+    "rich>=14.2.0",
 ]
 
 [project.optional-dependencies]
 dev = ["ruff", "pyright", "black", "pytest", "pytest-xdist"]
+
+# [project.scripts]
+# aula001 = "examples.ex001:main"
 
 [project.urls]
 Homepage = "https://navto.me/heliomarpm/"
@@ -92,14 +98,13 @@ select = [
     "N",
 ]
 ignore = [
-  "E501",   # Linhas muito longas
-  "T201",   # Instruções 'print' em código de produção.,
-  "COM812", # Ausência de virgula no final de uma linha.
-  "INP001", # Existência de um arquivo __init__.py.
-  "D",      # Documentação pydocstyle (D)
-  "ANN401", # Argumentos anotados com tipos especifico (não Any).
-  "ERA001", # Código python comentado
-  "A004",   # Uso de 'asyncio.run' em código que pode ser executado em um loop existente.
+  "T201",   # Checks for print statements,
+  "COM812", # Checks for the absence of trailing commas.
+  "INP001", # Checks for packages that are missing an __init__.py file.
+  "D",      # All pydocstyle (D)
+  "ANN401", # Checks that function arguments are annotated with a more specific type than Any.
+  "ERA001", # Checks for commented-out Python code.
+  "A004",   # Shadowing Python Builtin
 ]
 
 
