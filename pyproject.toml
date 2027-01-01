@@ -125,3 +125,15 @@ exclude = [
 venv = ".venv"
 venvPath = "."
 executionEnvironments = [{ root = "src" }]
+
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "anyio==4.12.0",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2025.11.12",
+]
+
+[tool.uv.sources]
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.12.0/0e75329d-ea23-4776-ba7e-106b9b270df6/e26f730e-15ee-4171-a441-f1da070c79d7/anyio-4.12.0-py3-none-any.whl" }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2025.11.12/4c43186f-94bf-4572-9169-39e50a45f1b2/e7cb7561-6342-445b-8702-9bc9e0d915b5/certifi-2025.11.12-py3-none-any.whl" }
